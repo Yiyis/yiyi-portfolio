@@ -1,0 +1,22 @@
+{
+  "name": "nuxt-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/image": "^1.1.0",
+    "@nuxtjs/sanity": "^1.13.3",
+    "@nuxtjs/sitemap": "^7.3.0",
+    "@nuxtjs/tailwindcss": "^6.11.4",
+    "@sanity/image-url": "^1.1.0",
+    "nuxt": "^3.10.3",
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5"
+  }
+}
