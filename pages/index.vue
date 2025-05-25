@@ -38,7 +38,7 @@ const { data: posts } = await useSanityQuery<SanityDocument[]>(POSTS_QUERY);
       </main>
 
       <!-- Footer -->
-      <footer class="container mx-auto max-w-3xl p-8">
+      <footer class="container p-8">
         <p class="text-sm">Yiyi Shao</p>
       </footer>
   </div>
