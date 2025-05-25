@@ -3,7 +3,7 @@ description:
 globs: 
 alwaysApply: true
 ---
-This is a Nuxt 3 project using Vue 3, GSAP, and Sanity CMS.
+This is a Nuxt 3 project using Vue 3, GSAP, threeJS and Sanity CMS.
 Follow accessibility best practices (semantic HTML, ARIA if needed).
 Use lazy-loading for images and optimize for performance.
 Use tailwind utility classes for layout and styling.
