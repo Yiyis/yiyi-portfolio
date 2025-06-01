@@ -26,7 +26,7 @@ const prevSlide = () => {
 </script>
 
 <template>
-  <div class="w-full h-screen relative overflow-hidden">
+  <div class="w-full max-w-4xl mx-auto h-[600px] relative overflow-hidden">
     <!-- Slides -->
     <div class="relative w-full h-full">
       <TransitionGroup name="slide">
