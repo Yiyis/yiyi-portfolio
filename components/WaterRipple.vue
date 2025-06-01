@@ -30,6 +30,12 @@ const settings = {
 }
 
 const gradientPresets = {
+  "Realistic Milky": {
+        colorA1: [0.98, 0.98, 1.0], // Pure White with slight blue tint
+        colorA2: [0.92, 0.92, 0.95], // Very Light Gray with blue tint
+        colorB1: [0.95, 0.95, 0.98], // Almost White
+        colorB2: [0.85, 0.85, 0.9] // Light Gray
+  },
   "Mysterious": {
     colorA1: [0.1, 0.05, 0.2], // Dark Purple
     colorA2: [0.3, 0.1, 0.4], // Purple
@@ -108,7 +114,7 @@ const initWaterRipple = () => {
 }
 
 const createBackground = () => {
-  const preset = gradientPresets["Mysterious"]
+  const preset = gradientPresets["Realistic Milky"]
 
   const backgroundShader = {
     uniforms: {
