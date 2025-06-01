@@ -32,7 +32,7 @@ console.log('Posts data:', posts);
 </script>
 
 <template>
-  <div class="min-h-screen text-white relative overflow-hidden flex flex-col">
+  <div class="min-h-screen text-black relative overflow-hidden flex flex-col">
     <WaterRipple />
     <!-- Navigation -->
     <nav class="flex items-center justify-between p-8 relative z-10">
@@ -42,9 +42,6 @@ console.log('Posts data:', posts);
         <a href="#" class="hover:opacity-70 transition-opacity">
           About
         </a>
-        <a href="#" class="border-b border-white pb-1">
-          Selected works
-        </a>
       </div>
     </nav>
 
@@ -53,8 +50,19 @@ console.log('Posts data:', posts);
     </main>
 
     <!-- Footer -->
-    <footer class="container p-8 relative z-10">
+    <footer class="p-8 relative z-10 flex items-center justify-between w-full">
       <p class="text-sm">Yiyi Shao</p>
+      <div class="flex items-end text-sm flex-col">
+        <a href="#" class="hover:opacity-70 transition-opacity">
+          Email
+        </a>
+        <a href="#" class="hover:opacity-70 transition-opacity">
+          LinkedIn
+        </a>
+        <a href="#" class="hover:opacity-70 transition-opacity">
+          Instagram
+        </a>
+      </div>
     </footer>
   </div>
 </template>
