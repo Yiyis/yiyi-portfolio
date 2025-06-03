@@ -4,6 +4,7 @@ import WaterRipple from '~/components/WaterRipple.vue'
 import LiquidSlider from '~/components/LiquidSlider.vue'
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
+import Logo from '~/components/Logo.vue';
 
 const POSTS_QUERY = groq`*[
   _type == "post"
@@ -36,7 +37,7 @@ console.log('Posts data:', posts);
     <WaterRipple />
     <!-- Navigation -->
     <nav class="flex items-center justify-between p-8 relative z-10">
-      <NuxtImg src="/assets/images/logo_white.png" alt="Logo" class="h-20" />
+      <Logo class="h-20" />
 
       <div class="flex items-center space-x-8 text-sm">
         <a href="#" class="hover:opacity-70 transition-opacity">
