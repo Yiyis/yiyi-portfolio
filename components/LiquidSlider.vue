@@ -48,18 +48,20 @@ const prevSlide = () => {
         </div>
       </TransitionGroup>
     </div>
+  </div>
 
-    <!-- Navigation -->
-    <nav class="absolute top-1/2 -translate-y-1/2 w-full z-10">
+  <!-- Navigation -->
+  <div class="w-full max-w-4xl mx-auto mt-8">
+    <nav class="flex justify-between items-center gap-4">
       <button
         @click="prevSlide"
-        class="absolute left-[10vw] bg-black text-white px-5 py-4 transition-opacity hover:opacity-70"
+        class="text-black px-5 py-2 transition-opacity"
       >
         Prev
       </button>
       <button
         @click="nextSlide"
-        class="absolute right-[10vw] bg-black text-white px-5 py-4 transition-opacity hover:opacity-70"
+        class="text-black px-5 py-2 transition-opacity"
       >
         Next
       </button>
