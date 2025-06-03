@@ -39,11 +39,10 @@ const prevSlide = () => {
           <NuxtImg
             :src="urlFor(post.image)?.width(1920).height(1080).url()"
             :alt="post.title"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover liquid-image"
             loading="eager"
           />
-          <div class="absolute inset-0 bg-black/30" />
-          <div class="absolute bottom-20 left-20 text-white">
+          <div class="absolute top-10 left-0 text-black">
             <h2 class="text-6xl font-serif mb-4">{{ post.title }}</h2>
           </div>
         </div>
@@ -69,6 +68,36 @@ const prevSlide = () => {
 </template>
 
 <style scoped>
+/* Only keeping the necessary custom styles that can't be done with Tailwind */
+@keyframes liquid-shape {
+  0%, 100% {
+    border-radius: 35% 65% 55% 45% / 45% 35% 65% 55%;
+  }
+  25% {
+    border-radius: 55% 45% 65% 35% / 35% 55% 45% 65%;
+  }
+  50% {
+    border-radius: 40% 60% 70% 30% / 60% 40% 30% 70%;
+  }
+  75% {
+    border-radius: 70% 30% 40% 60% / 30% 70% 60% 40%;
+  }
+}
+
+.liquid-image {
+  animation: liquid-shape 15s ease-in-out infinite;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse at center, white 60%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, white 60%, transparent 70%);
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Slide transitions */
 .slide-enter-active,
 .slide-leave-active {
   transition: all 0.8s ease;
