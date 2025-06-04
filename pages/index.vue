@@ -5,6 +5,7 @@ import LiquidSlider from '~/components/LiquidSlider.vue'
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import Logo from '~/components/Logo.vue';
+import LiquidImg from '~/components/LiquidImg.vue';
 
 const POSTS_QUERY = groq`*[
   _type == "post"
@@ -47,7 +48,8 @@ console.log('Posts data:', posts);
     </nav>
 
     <main class="flex-1 relative z-10">
-      <LiquidSlider v-if="posts" :posts="posts" />
+      <!-- <LiquidSlider v-if="posts" :posts="posts" /> -->
+      <LiquidImg />
     </main>
 
     <!-- Footer -->
