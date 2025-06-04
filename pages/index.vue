@@ -49,7 +49,7 @@ console.log('Posts data:', posts);
 
     <main class="flex-1 relative z-10">
       <!-- <LiquidSlider v-if="posts" :posts="posts" /> -->
-      <LiquidImg />
+      <LiquidImg v-if="posts" :posts="posts"/>
     </main>
 
     <!-- Footer -->
