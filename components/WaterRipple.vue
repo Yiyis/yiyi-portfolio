@@ -20,7 +20,7 @@ const settings = {
   tension: 0.024,
   resolution: 1024,
   rippleStrength: 1.3,
-  mouseIntensity: 0.5,
+  mouseIntensity: 0.1,
   clickIntensity: 2.0,
   rippleRadius: 16,
   autoDrops: true,
