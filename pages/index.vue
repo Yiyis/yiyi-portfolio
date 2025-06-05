@@ -54,14 +54,40 @@ console.log('Posts data:', posts);
     <footer class="p-8 relative z-10 flex items-center justify-between w-full">
       <p class="text-sm">Yiyi Shao</p>
       <div class="flex items-end text-sm flex-col">
-        <a href="#" class="hover:opacity-70 transition-opacity">
-          Email
+        <a 
+          href="mailto:yolandayiyishao@gmail.com" 
+          class="relative inline-block hover:opacity-70 transition-opacity group"
+          aria-label="Send me an email at yolandayiyishao@gmail.com"
+          rel="noopener noreferrer"
+        >
+          <span class="relative">
+            Email
+            <span class="absolute -left-4 top-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" aria-hidden="true">↗</span>
+          </span>
         </a>
-        <a href="#" class="hover:opacity-70 transition-opacity">
-          LinkedIn
+        <a 
+          href="https://www.linkedin.com/in/yiyishao/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="relative inline-block hover:opacity-70 transition-opacity group"
+          aria-label="Visit my LinkedIn profile (opens in new tab)"
+        >
+          <span class="relative">
+            LinkedIn
+            <span class="absolute -left-4 top-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" aria-hidden="true">↗</span>
+          </span>
         </a>
-        <a href="#" class="hover:opacity-70 transition-opacity">
-          Instagram
+        <a 
+          href="https://www.instagram.com/yiyigoeswild/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="relative inline-block hover:opacity-70 transition-opacity group"
+          aria-label="Visit my Instagram profile (opens in new tab)"
+        >
+          <span class="relative">
+            Instagram
+            <span class="absolute -left-4 top-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" aria-hidden="true">↗</span>
+          </span>
         </a>
       </div>
     </footer>
