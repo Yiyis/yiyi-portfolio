@@ -6,15 +6,15 @@
         <nav class="flex justify-between items-center gap-4">
         <button
             @click="handlePrev"
-            class="text-black px-5 py-2 transition-opacity"
+            class="relative inline-block px-5 py-2 text-black transition-all duration-700 ease-out hover:text-black/75 focus:outline-none after:content-[''] after:absolute after:top-1/2 after:left-0 after:h-[1px] after:w-0 after:bg-black after:transition-all after:duration-700 after:ease-out hover:after:w-full"
         >
-            Prev
+            Previous Project
         </button>
         <button
             @click="handleNext"
-            class="text-black px-5 py-2 transition-opacity"
+            class="relative inline-block px-5 py-2 text-black transition-all duration-700 ease-out hover:text-black/75 focus:outline-none after:content-[''] after:absolute after:top-1/2 after:left-0 after:h-[1px] after:w-0 after:bg-black after:transition-all after:duration-700 after:ease-out hover:after:w-full"
         >
-            Next
+            Next Project
         </button>
         </nav>
     </div>
