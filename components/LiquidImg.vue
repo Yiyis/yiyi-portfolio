@@ -1,6 +1,6 @@
 <template>
     <div class="w-full max-w-4xl mx-auto h-[600px] relative overflow-hidden">
-        <div class="canvas-container mx-auto w-full h-full" ref="canvasContainer"></div>
+        <div class="canvas-container mx-auto w-full h-full liquid-image" ref="canvasContainer"></div>
     </div>
     <div class="w-full max-w-4xl mx-auto mt-8">
         <nav class="flex justify-between items-center gap-4">
@@ -92,3 +92,38 @@ const handleNext = () => {
 }
 </script>
   
+<style scoped>
+@keyframes liquid-shape {
+  0% {
+    border-radius: 55% 45% 35% 65% / 55% 35% 65% 45%;
+  }
+  25% {
+    border-radius: 45% 55% 65% 35% / 45% 55% 35% 55%;
+  }
+  50% {
+    border-radius: 50% 50% 40% 60% / 40% 60% 40% 60%;
+  }
+  75% {
+    border-radius: 45% 55% 65% 35% / 55% 45% 35% 65%;
+  }
+  100% {
+    border-radius: 55% 45% 35% 65% / 55% 35% 65% 45%;
+  }
+}
+
+.liquid-image {
+  animation: liquid-shape 12s ease-in-out infinite;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse at center, white 65%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, white 65%, transparent 75%);
+  -webkit-mask-size: 120% 120%;
+  mask-size: 120% 120%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transform-origin: center;
+  transition: all 0.3s ease;
+}
+
+</style>
