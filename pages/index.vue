@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { SanityDocument } from "@sanity/client";
 import WaterRipple from '~/components/WaterRipple.vue'
-import LiquidSlider from '~/components/LiquidSlider.vue'
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import Logo from '~/components/Logo.vue';
@@ -48,7 +47,6 @@ console.log('Posts data:', posts);
     </nav>
 
     <main class="flex-1 relative z-10">
-      <!-- <LiquidSlider v-if="posts" :posts="posts" /> -->
       <LiquidImg v-if="posts" :posts="posts"/>
     </main>
 

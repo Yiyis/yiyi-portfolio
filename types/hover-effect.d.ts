@@ -9,6 +9,9 @@ declare module 'hover-effect' {
       intensity2?: number
       angle1?: number
       angle2?: number
+      hover?: boolean
+      intensity?: number
+      imagesRatio?: number
     })
     previous(): void
     next(): void

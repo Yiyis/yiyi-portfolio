@@ -1,8 +1,22 @@
 <template>
-    <div class="container">
-      <div class="canvas-container mx-auto w-[600px] h-[400px]" ref="canvasContainer"></div>
-      <button @click="handlePrev">Prev</button>
-      <button @click="handleNext">Next</button>
+    <div class="w-full max-w-4xl mx-auto h-[600px] relative overflow-hidden">
+        <div class="canvas-container mx-auto w-full h-full" ref="canvasContainer"></div>
+    </div>
+    <div class="w-full max-w-4xl mx-auto mt-8">
+        <nav class="flex justify-between items-center gap-4">
+        <button
+            @click="handlePrev"
+            class="text-black px-5 py-2 transition-opacity"
+        >
+            Prev
+        </button>
+        <button
+            @click="handleNext"
+            class="text-black px-5 py-2 transition-opacity"
+        >
+            Next
+        </button>
+        </nav>
     </div>
 </template>
   
@@ -12,13 +26,11 @@ import HoverEffect from 'hover-effect'
 import type { SanityDocument } from "@sanity/client"
 import imageUrlBuilder from "@sanity/image-url"
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types"
-import { useSanity } from '#imports'
 
 const props = defineProps<{
   posts: SanityDocument[]
 }>()
 
-const sanity = useSanity()
 const imageBuilder = imageUrlBuilder({
   projectId: '6eizuiyn',
   dataset: 'production'
@@ -26,7 +38,9 @@ const imageBuilder = imageUrlBuilder({
 const urlFor = (source: SanityImageSource) => 
   imageBuilder.image(source)
     .auto('format')
-    .fit('max')
+    .fit('clip')
+    .width(896)
+    .height(600)
     .url()
 
 const currentIndex = ref(0)
@@ -53,25 +67,28 @@ onMounted(() => {
     image1: currentImage.value || '/placeholder.png',
     image2: nextImage.value || '/placeholder.png',
     displacementImage: displacementSrc,
-    intensity1: 0.4,
-    intensity2: 0.4,
-    angle1: -1,
-    angle2: -1
+    hover: false,
+    intensity: 0.3,
+    imagesRatio: 600 / 868,
   })
 })
 
 const handlePrev = () => {
   if (currentIndex.value > 0) {
     currentIndex.value--
-    myAnimation?.previous?.()
+  } else {
+    currentIndex.value = props.posts.length - 1
   }
+  myAnimation?.previous?.()
 }
 
 const handleNext = () => {
   if (currentIndex.value < props.posts.length - 1) {
     currentIndex.value++
-    myAnimation?.next?.()
+  } else {
+    currentIndex.value = 0
   }
+  myAnimation?.next?.()
 }
 </script>
   
