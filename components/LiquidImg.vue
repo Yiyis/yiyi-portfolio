@@ -1,23 +1,25 @@
 <template>
+    <div class="fixed top-1/2 -translate-y-1/2 left-10 z-10">
+        <TransitionGroup 
+            name="fade" 
+            tag="div" 
+            class="relative"
+        >
+            <div 
+                v-for="(post, index) in posts" 
+                :key="post._id"
+                v-show="currentIndex === index"
+                class="absolute inset-0 text-8xl font-medium uppercase"
+            >
+                {{ post.title }}
+            </div>
+        </TransitionGroup>
+    </div>
+    
     <div class="w-full max-w-4xl mx-auto h-[600px] relative overflow-hidden">
         <div class="canvas-container mx-auto w-full h-full liquid-image" ref="canvasContainer"></div>
-        <div class="absolute top-0 left-0 right-8 z-10">
-            <TransitionGroup 
-                name="fade" 
-                tag="div" 
-                class="relative"
-            >
-                <div 
-                    v-for="(post, index) in posts" 
-                    :key="post._id"
-                    v-show="currentIndex === index"
-                    class="absolute inset-0 text-8xl font-medium uppercase"
-                >
-                    {{ post.title }}
-                </div>
-            </TransitionGroup>
-        </div>
     </div>
+
     <div class="w-full max-w-4xl mx-auto mt-8">
         <nav class="flex justify-between items-center gap-4">
         <button
