@@ -39,27 +39,32 @@
 </template>
   
 <script setup lang="ts">
-import { onMounted, ref, computed } from 'vue'
+import { onMounted, ref, computed, watch } from 'vue'
 import HoverEffect from 'hover-effect'
 import type { SanityDocument } from "@sanity/client"
 import imageUrlBuilder from "@sanity/image-url"
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types"
+import { useSanity } from '#imports'
 
 const props = defineProps<{
   posts: SanityDocument[]
 }>()
 
+const { projectId, dataset } = useSanity().client.config()
 const imageBuilder = imageUrlBuilder({
-  projectId: '6eizuiyn',
-  dataset: 'production'
+  projectId: projectId || '',
+  dataset: dataset || ''
 })
-const urlFor = (source: SanityImageSource) => 
-  imageBuilder.image(source)
+
+const urlFor = (source: SanityImageSource) => {
+  if (!source) return ''
+  return imageBuilder.image(source)
     .auto('format')
     .fit('clip')
     .width(896)
     .height(600)
     .url()
+}
 
 const currentIndex = ref(0)
 const canvasContainer = ref<HTMLElement | null>(null)
@@ -69,16 +74,28 @@ const displacementSrc = '/displacement.jpg'
 
 const currentImage = computed(() => {
   const post = props.posts[currentIndex.value]
-  return post?.image ? urlFor(post.image) || '' : ''
+  const imageUrl = post?.image?.url || ''
+  console.log('Current image URL:', imageUrl)
+  return imageUrl
 })
 
 const nextImage = computed(() => {
-  const post = props.posts[currentIndex.value + 1]
-  return post?.image ? urlFor(post.image) || '' : ''
+  const nextIndex = currentIndex.value + 1 >= props.posts.length ? 0 : currentIndex.value + 1
+  const post = props.posts[nextIndex]
+  const imageUrl = post?.image?.url || ''
+  console.log('Next image URL:', imageUrl)
+  return imageUrl
 })
 
-onMounted(() => {
+const initHoverEffect = () => {
   if (!canvasContainer.value) return
+  
+  if (myAnimation) {
+    const oldCanvas = canvasContainer.value.querySelector('canvas')
+    if (oldCanvas) {
+      oldCanvas.remove()
+    }
+  }
   
   myAnimation = new HoverEffect({
     parent: canvasContainer.value,
@@ -89,14 +106,20 @@ onMounted(() => {
     intensity: 0.3,
     imagesRatio: 600 / 868,
   })
+}
+
+onMounted(() => {
+  initHoverEffect()
+})
+
+watch([currentImage, nextImage], () => {
+  initHoverEffect()
 })
 
 const handlePrev = () => {
   if (currentIndex.value > 0) {
     currentIndex.value--
-    myAnimation?.previous?.()
   } else {
-    myAnimation?.next?.()
     currentIndex.value = props.posts.length - 1
   }
 }
@@ -104,9 +127,7 @@ const handlePrev = () => {
 const handleNext = () => {
   if (currentIndex.value < props.posts.length - 1) {
     currentIndex.value++
-    myAnimation?.next?.()
   } else {
-    myAnimation?.previous?.()
     currentIndex.value = 0
   }
 }
