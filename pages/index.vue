@@ -12,6 +12,7 @@ const POSTS_QUERY = groq`*[
 ]|order(publishedAt desc)[0...12]{
   _id,
   title,
+  projectType,
   slug,
   publishedAt,
   "image": image.asset->{

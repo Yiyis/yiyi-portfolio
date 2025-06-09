@@ -9,9 +9,11 @@
                 v-for="(post, index) in posts" 
                 :key="post._id"
                 v-show="currentIndex === index"
-                class="absolute inset-0 text-8xl font-medium uppercase"
+                class="absolute inset-0 flex flex-col gap-4"
             >
-                {{ post.title }}
+                <div class="text-2xl font-light">{{ post.projectType }}</div>
+                <div class="text-8xl font-medium uppercase">{{ post.title }}</div>
+                
             </div>
         </TransitionGroup>
     </div>
